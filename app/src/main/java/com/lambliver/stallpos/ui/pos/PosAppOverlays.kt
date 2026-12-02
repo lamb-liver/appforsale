@@ -1,6 +1,8 @@
 package com.lambliver.stallpos.ui.pos
 
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetState
@@ -119,6 +121,9 @@ internal fun PosAppOverlays(
         )
     }
 
+    val exportBlockedLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) vm.onEvent(PosEvent.ExportCsv(DocumentTarget(uri.toString()), blockedOnly = true))
+    }
     if (sheetOverlay == PosSheetOverlay.Dashboard) {
         DashboardBottomSheet(
             sheetState = dashboardSheetState,
@@ -127,6 +132,8 @@ internal fun PosAppOverlays(
             reversals = uiState.reversalLog,
             products = uiState.products,
             blockedSaleIds = uiState.sync.blockedSaleIds.toSet(),
+            blockedSaleCodes = uiState.sync.blockedSaleCodes,
+            onExportBlocked = { exportBlockedLauncher.launch("stallpos-pending-sales.csv") },
             currency = currency,
             onDismiss = onHideDashboardSheet,
         )

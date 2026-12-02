@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.combine
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
@@ -52,11 +53,12 @@ internal class RoomPosPersistence(
         v2Dao.observeOutboxCounts(),
         v2Dao.observeCloudValue(SyncCloudKeys.ACCESS_TOKEN),
         v2Dao.observeLastSyncedAtMillis(),
-        v2Dao.observeBlockedSaleIds(),
+        v2Dao.observeBlockedSales(),
         v2Dao.observeCloudValue(SyncCloudKeys.ACTIVE_DEVICE_COUNT),
-    ) { counts, accessToken, lastSyncedAtMillis, blockedSaleIds, activeCountRaw ->
+    ) { counts, accessToken, lastSyncedAtMillis, blockedSales, activeCountRaw ->
         val activeDeviceCount = activeCountRaw?.toIntOrNull() ?: 0
-        val blockedIds = blockedSaleIds.toImmutableList()
+        val blockedCodes = blockedSales.associate { it.saleId to it.errorCode }.toImmutableMap()
+        val blockedIds = blockedCodes.keys.toImmutableList()
         when {
             accessToken == null -> SyncUiState.LocalOnly
             counts.blockedCount > 0 -> SyncUiState(
@@ -67,6 +69,7 @@ internal class RoomPosPersistence(
                 transientFailureStreak = counts.maxPendingAttempts,
                 blockedCode = counts.blockedErrorCode,
                 blockedSaleIds = blockedIds,
+                blockedSaleCodes = blockedCodes,
                 activeDeviceCount = activeDeviceCount,
             )
             counts.pendingCount > 0 -> SyncUiState(
@@ -75,12 +78,14 @@ internal class RoomPosPersistence(
                 lastSyncedAtMillis = lastSyncedAtMillis,
                 transientFailureStreak = counts.maxPendingAttempts,
                 blockedSaleIds = blockedIds,
+                blockedSaleCodes = blockedCodes,
                 activeDeviceCount = activeDeviceCount,
             )
             else -> SyncUiState(
                 SyncUiStatus.SYNCED,
                 lastSyncedAtMillis = lastSyncedAtMillis,
                 blockedSaleIds = blockedIds,
+                blockedSaleCodes = blockedCodes,
                 activeDeviceCount = activeDeviceCount,
             )
         }

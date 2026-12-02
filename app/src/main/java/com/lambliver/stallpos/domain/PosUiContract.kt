@@ -173,7 +173,7 @@ sealed interface PosEvent {
     data object ClearCart : PosEvent
     data class ShowDialog(val state: DialogState) : PosEvent
     data object DismissDialog : PosEvent
-    data class ExportCsv(val target: DocumentTarget) : PosEvent
+    data class ExportCsv(val target: DocumentTarget, val blockedOnly: Boolean = false) : PosEvent
     data class ExportBackupJson(val target: DocumentTarget) : PosEvent
     data class ImportBackupJson(val target: DocumentTarget) : PosEvent
     data class CreateMarketEvent(
@@ -205,6 +205,7 @@ data class SyncUiState(
     val blockedCode: String? = null,
     val blockedSaleIds: ImmutableList<String> = persistentListOf(),
     val activeDeviceCount: Int = 0,
+    val blockedSaleCodes: ImmutableMap<String, String?> = persistentMapOf(),
 ) {
     val emphasizesPending: Boolean
         get() = status == SyncUiStatus.PENDING && transientFailureStreak >= 3

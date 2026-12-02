@@ -41,7 +41,9 @@ internal const val CLOUD_MULTI_DEVICE_NOTE =
     "這支是其中一台收銀機。其他手機收的錢不會出現在這支的今日統計。目錄與活動請只在一台改；改之前先讓其他手機上傳完。多機請關閉庫存追蹤。"
 internal const val JOIN_TAKEOVER_HINT = "加入：多支都能收錢。接手：把帳換到這支並退役其他所有手機。"
 
-internal fun SyncUiState.blockedReasonText(): String? = when (blockedCode) {
+internal fun SyncUiState.blockedReasonText(): String? = blockedReasonText(blockedCode)
+
+internal fun blockedReasonText(code: String?): String? = when (code) {
     "DEVICE_RETIRED" -> "這支手機已被換掉或接手，無法再收款。請用還在用的那支，或在這支按「接手」。"
     "CLOUD_EPOCH_REVOKED" -> "雲端帳號已重置，請重新登入。"
     "ACCOUNT_DELETED" -> "雲端帳號已刪除。"

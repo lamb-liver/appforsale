@@ -30,7 +30,7 @@ An **offline-first Android market POS** with quick checkout, event inventory, up
 
 ---
 
-Update all phones to v2.1.4 before using them to check out in parallel. Turn off stock tracking for parallel checkout and edit the catalog on one phone. If payment was taken and cloud sync rejects an oversold transaction, the transaction stays on that phone and is marked pending.
+Update all phones to v2.1.4 before using them to check out in parallel. Turn off stock tracking for parallel checkout and edit the catalog on one phone. If payment was taken and cloud sync rejects an oversold transaction, the transaction stays on that phone and is marked pending. The daily details sheet can filter those transactions, show sync errors, and export a reconciliation CSV.
 
 ### Tech stack
 

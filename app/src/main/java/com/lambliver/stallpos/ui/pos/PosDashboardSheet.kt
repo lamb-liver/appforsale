@@ -43,10 +43,13 @@ internal fun DashboardBottomSheet(
     reversals: ImmutableList<SaleReversal>,
     products:  ImmutableList<Product>,
     blockedSaleIds: Set<String> = emptySet(),
+    blockedSaleCodes: Map<String, String?> = emptyMap(),
+    onExportBlocked: () -> Unit = {},
     currency:  NumberFormat,
     onDismiss: () -> Unit,
 ) {
     var selectedSale by remember { mutableStateOf<SaleRecord?>(null) }
+    var showBlockedOnly by remember { mutableStateOf(false) }
     val revenue = remember(todayLogs) { todayLogs.sumOf { it.total + it.tipAmount } }
     val paymentTotals = remember(todayLogs) {
         PaymentMethod.entries.associateWith { method ->
@@ -55,7 +58,12 @@ internal fun DashboardBottomSheet(
     }
     val payGrand = paymentTotals.values.sum()
     val reversedSaleIds = remember(reversals) { reversals.mapTo(hashSetOf()) { it.saleId } }
-    val recent = remember(allLogs) { allLogs.sortedByDescending { it.tsMillis }.take(20) }
+    val blockedOnly = showBlockedOnly && blockedSaleIds.isNotEmpty()
+    val recent = remember(allLogs, blockedSaleIds, blockedOnly) {
+        val matching = if (blockedOnly) allLogs.filter { it.id in blockedSaleIds } else allLogs
+        val byDate = matching.sortedByDescending { it.tsMillis }
+        if (blockedOnly) byDate else byDate.take(20)
+    }
 
     val productMap = remember(products) { products.associateBy { it.id } }
     val top3 = remember(todayLogs) {
@@ -108,6 +116,11 @@ internal fun DashboardBottomSheet(
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
                 )
+                TextButton(onClick = {
+                    selectedSale = null
+                    showBlockedOnly = !blockedOnly
+                }) { Text(if (blockedOnly) "顯示最近交易" else "只看待處理交易") }
+                TextButton(onClick = onExportBlocked) { Text("匯出待處理對帳 CSV") }
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -137,7 +150,7 @@ internal fun DashboardBottomSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
             Text(
-                "最近交易",
+                if (blockedOnly) "待處理交易" else "最近交易",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )
@@ -190,6 +203,13 @@ internal fun DashboardBottomSheet(
                                 .padding(12.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
+                            if (sale.id in blockedSaleIds) {
+                                val code = blockedSaleCodes[sale.id]
+                                Text(blockedReasonText(code) ?: "雲端尚未入帳")
+                                if (code != null) Text("同步代碼 ${code}")
+                                Text("時間 ${java.time.Instant.ofEpochMilli(sale.tsMillis)}")
+                                sale.deviceId?.let { Text("裝置 ${it}") }
+                            }
                             val financialByLine = sale.lineFinancialSnapshots.associateBy { it.lineIndex }
                             sale.checkoutLines.forEachIndexed { index, line ->
                                 val name = when (line) {
