@@ -2,7 +2,7 @@
 
 **版本：v2.1.4**（`VERSION` · `versionName`）
 
-安裝說明：https://lambliver.dev/projects/offline-pos-android
+[下載簽署版 APK 與 SHA-256](https://github.com/lamb-liver/appforsale/releases/tag/v2.1.4) · [安裝說明](https://lambliver.dev/projects/offline-pos-android) · [更新紀錄](docs/CHANGELOG.md)
 
 **離線優先的 Android 市集 POS**：快選結帳、活動庫存、同一帳號多機並行收款、雲端備份／換機恢復，以及唯讀活動分析。
 
@@ -29,6 +29,8 @@
 | 贊助開發者 | 自願支持（30／99／150 元）；設定選單 → 綠界付款頁（外部瀏覽器），與攤位結帳無關 |
 
 ---
+
+同帳號多支手機並行收款前，請將每支更新到 v2.1.4。多機時請關閉庫存追蹤，在同一支手機修改商品目錄。若超賣的交易已收款但雲端同步被拒，該筆會留在裝置並標為「待處理」。
 
 ### 技術棧
 

@@ -2,7 +2,7 @@
 
 **Version: v2.1.4** (`VERSION` · `versionName`)
 
-Install: https://lambliver.dev/projects/offline-pos-android
+[Signed APK and SHA-256](https://github.com/lamb-liver/appforsale/releases/tag/v2.1.4) · [Install guide](https://lambliver.dev/projects/offline-pos-android) · [Changelog](CHANGELOG.md)
 
 An **offline-first Android market POS** with quick checkout, event inventory, up to four phones checking out on one account, cloud backup/device recovery, and a read-only event dashboard.
 
@@ -29,6 +29,8 @@ An **offline-first Android market POS** with quick checkout, event inventory, up
 | Sponsor developer | Voluntary support (NT$30 / 99 / 150); settings → ECPay in external browser; not stall checkout |
 
 ---
+
+Update all phones to v2.1.4 before using them to check out in parallel. Turn off stock tracking for parallel checkout and edit the catalog on one phone. If payment was taken and cloud sync rejects an oversold transaction, the transaction stays on that phone and is marked pending.
 
 ### Tech stack
 
