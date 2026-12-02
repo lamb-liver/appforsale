@@ -68,7 +68,7 @@ internal fun writeBlockedSalesCsvTo(
     writer.newLine()
     for (sale in sales.sortedByDescending { it.tsMillis }) {
         val receipt = safeCsvText(sale.receiptNumber ?: sale.id)
-        val time = java.time.Instant.ofEpochMilli(sale.tsMillis)
+        val time = formatTransactionTimestampUtc(sale.tsMillis)
         val device = safeCsvText(sale.deviceId.orEmpty())
         val status = if (sale.id in reversedSaleIds) "已作廢" else "未作廢"
         val code = safeCsvText(errorCodes[sale.id].orEmpty())

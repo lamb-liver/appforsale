@@ -207,7 +207,7 @@ internal fun DashboardBottomSheet(
                                 val code = blockedSaleCodes[sale.id]
                                 Text(blockedReasonText(code) ?: "雲端尚未入帳")
                                 if (code != null) Text("同步代碼 ${code}")
-                                Text("時間 ${java.time.Instant.ofEpochMilli(sale.tsMillis)}")
+                                Text("時間 ${formatTransactionTimestampUtc(sale.tsMillis)}")
                                 sale.deviceId?.let { Text("裝置 ${it}") }
                             }
                             val financialByLine = sale.lineFinancialSnapshots.associateBy { it.lineIndex }

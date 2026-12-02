@@ -32,7 +32,7 @@ class PosCsvExportTest {
         val rows = buffer.toString().lineSequence().filter { it.isNotEmpty() }.toList()
         assertEquals(2, rows.size)
         assertEquals("收據,時間（UTC）,裝置,已收金額,作廢狀態,同步代碼", rows[0])
-        assertEquals(""""'=receipt",1970-01-01T00:00:01Z,"device-a",105,已作廢,"SERVER_CONFLICT"""", rows[1])
+        assertEquals(""""'=receipt",1970-01-01T00:00:01.000Z,"device-a",105,已作廢,"SERVER_CONFLICT"""", rows[1])
     }
 
     @Test
