@@ -1,6 +1,6 @@
 # Stall POS · Market Checkout
 
-**Source version: v2.1.5** (`VERSION` · `versionName`)
+**Source version: v2.1.6** (`VERSION` · `versionName`)
 
 [Signed APK and SHA-256](https://github.com/lamb-liver/appforsale/releases/latest) · [Install guide](https://lambliver.dev/projects/offline-pos-android) · [Changelog](CHANGELOG.md)
 
@@ -30,7 +30,7 @@ An **offline-first Android market POS** with quick checkout, event inventory, up
 
 ---
 
-Update all phones to v2.1.4 before using them to check out in parallel. Turn off stock tracking for parallel checkout and edit the catalog on one phone. If payment was taken and cloud sync rejects an oversold transaction, the transaction stays on that phone and is marked pending. Reconciliation is available starting in v2.1.5. The daily details sheet can filter blocked sales, show each sync error, and export a CSV with the receipt, time, device, amount, and sync code for manual reconciliation.
+Update all phones to v2.1.4 before using them to check out in parallel. Turn off stock tracking for parallel checkout and edit the catalog on one phone. If payment was taken and cloud sync rejects an oversold transaction, the transaction stays on that phone and is marked pending. Reconciliation is available starting in v2.1.6. The daily details sheet can filter blocked sales, show each sync error, and export a CSV with the receipt, time, device, amount, and sync code for manual reconciliation.
 
 ### Tech stack
 
