@@ -4,7 +4,7 @@
 
 ---
 
-目前正式版為 [v2.1.4](https://github.com/lamb-liver/appforsale/releases/tag/v2.1.4)，Release 同時提供 `StallPOS-2.1.4.apk` 和對應的 `.sha256`。同一帳號要用多支手機並行結帳時，每支都需更新至該版本。
+[最新正式版](https://github.com/lamb-liver/appforsale/releases/latest) 同時提供簽署版 APK 和對應的 `.sha256`。同一帳號要用多支手機並行結帳時，每支至少要更新到 v2.1.4。
 
 ## 組建 APK
 

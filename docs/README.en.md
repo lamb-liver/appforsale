@@ -1,8 +1,8 @@
 # Stall POS · Market Checkout
 
-**Version: v2.1.4** (`VERSION` · `versionName`)
+**Source version: v2.1.5** (`VERSION` · `versionName`)
 
-[Signed APK and SHA-256](https://github.com/lamb-liver/appforsale/releases/tag/v2.1.4) · [Install guide](https://lambliver.dev/projects/offline-pos-android) · [Changelog](CHANGELOG.md)
+[Signed APK and SHA-256](https://github.com/lamb-liver/appforsale/releases/latest) · [Install guide](https://lambliver.dev/projects/offline-pos-android) · [Changelog](CHANGELOG.md)
 
 An **offline-first Android market POS** with quick checkout, event inventory, up to four phones checking out on one account, cloud backup/device recovery, and a read-only event dashboard.
 
@@ -30,7 +30,7 @@ An **offline-first Android market POS** with quick checkout, event inventory, up
 
 ---
 
-Update all phones to v2.1.4 before using them to check out in parallel. Turn off stock tracking for parallel checkout and edit the catalog on one phone. If payment was taken and cloud sync rejects an oversold transaction, the transaction stays on that phone and is marked pending. The source includes reconciliation tools pending an APK release. The daily details sheet can filter blocked sales, show each sync error, and export a CSV with the receipt, time, device, amount, and sync code for manual reconciliation.
+Update all phones to v2.1.4 before using them to check out in parallel. Turn off stock tracking for parallel checkout and edit the catalog on one phone. If payment was taken and cloud sync rejects an oversold transaction, the transaction stays on that phone and is marked pending. Reconciliation is available starting in v2.1.5. The daily details sheet can filter blocked sales, show each sync error, and export a CSV with the receipt, time, device, amount, and sync code for manual reconciliation.
 
 ### Tech stack
 
@@ -131,7 +131,7 @@ v2.1.1 release gate (2026-08-26): Android unit, lint, API 35 instrumented, produ
 | StallPOS JSON | Only supported cross-install business-data transfer format |
 | Android Auto Backup / D2D | Unsupported and excluded by the manifest and backup rules |
 
-**Production**: [download StallPOS v2.1.4 APK](https://github.com/lamb-liver/appforsale/releases/download/v2.1.4/StallPOS-2.1.4.apk) · [open the read-only Web Dashboard](https://stallpos-v2.shiro02160420.workers.dev/dashboard/)
+**Production**: [download the latest StallPOS APK](https://github.com/lamb-liver/appforsale/releases/latest) · [open the read-only Web Dashboard](https://stallpos-v2.shiro02160420.workers.dev/dashboard/)
 
 ---
 

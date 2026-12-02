@@ -1,8 +1,8 @@
 # 小攤位 · 市集 POS
 
-**版本：v2.1.4**（`VERSION` · `versionName`）
+**原始碼版本：v2.1.5**（`VERSION` · `versionName`）
 
-[下載簽署版 APK 與 SHA-256](https://github.com/lamb-liver/appforsale/releases/tag/v2.1.4) · [安裝說明](https://lambliver.dev/projects/offline-pos-android) · [更新紀錄](docs/CHANGELOG.md)
+[下載簽署版 APK 與 SHA-256](https://github.com/lamb-liver/appforsale/releases/latest) · [安裝說明](https://lambliver.dev/projects/offline-pos-android) · [更新紀錄](docs/CHANGELOG.md)
 
 **離線優先的 Android 市集 POS**：快選結帳、活動庫存、同一帳號多機並行收款、雲端備份／換機恢復，以及唯讀活動分析。
 
@@ -30,7 +30,7 @@
 
 ---
 
-同帳號多支手機並行收款前，請將每支更新到 v2.1.4。多機時請關閉庫存追蹤，在同一支手機修改商品目錄。若超賣的交易已收款但雲端同步被拒，該筆會留在裝置並標為「待處理」。原始碼包含尚待 APK 發布的對帳功能。在「今日明細」可篩選待處理交易、查看個別同步錯誤，並匯出包含收據、時間、裝置、金額和同步代碼的 CSV。匯出供人工對帳使用。
+同帳號多支手機並行收款前，請將每支更新到 v2.1.4。多機時請關閉庫存追蹤，在同一支手機修改商品目錄。若超賣的交易已收款但雲端同步被拒，該筆會留在裝置並標為「待處理」。從 v2.1.5 起提供對帳功能。在「今日明細」可篩選待處理交易、查看個別同步錯誤，並匯出包含收據、時間、裝置、金額和同步代碼的 CSV。匯出供人工對帳使用。
 
 ### 技術棧
 
@@ -136,7 +136,7 @@ v2.1.1 發布 gate（2026-08-26）：Android unit／lint／API 35 instrumented�
 | Android Auto Backup／D2D | 不支援；Manifest 與 Android 11／12+ 規則均排除 App data |
 | Release APK | 永久 production certificate 簽署；certificate fingerprint 見 `RELEASE_CERT_SHA256` |
 
-**正式版本**：[下載 StallPOS v2.1.4 APK](https://github.com/lamb-liver/appforsale/releases/download/v2.1.4/StallPOS-2.1.4.apk) · [開啟唯讀 Web Dashboard](https://stallpos-v2.shiro02160420.workers.dev/dashboard/)
+**正式版本**：[下載最新版 StallPOS APK](https://github.com/lamb-liver/appforsale/releases/latest) · [開啟唯讀 Web Dashboard](https://stallpos-v2.shiro02160420.workers.dev/dashboard/)
 
 PR 與 `main` push 會執行 unit、lint、debug build 與 API 35 instrumented tests。Repository 必須先由 maintainer 啟用 Immutable Releases；`v*` tag 通過版本、main ancestry、CHANGELOG 與 Release collision 驗證後，才會建立 signed APK、APK SHA-256、draft Release，逐 byte 核對 assets，並在發布後驗證 `immutable=true`。既有 tag 若只因 pipeline 基礎設施失敗，可由手動入口重跑同一 tag，不得移動 tag。詳見 [android.yml](.github/workflows/android.yml) 與 [distribution.md](docs/distribution.md)。
 
