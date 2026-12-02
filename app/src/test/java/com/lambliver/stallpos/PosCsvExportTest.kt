@@ -11,6 +11,31 @@ import org.junit.Test
 class PosCsvExportTest {
 
     @Test
+    fun blockedCsvIncludesReconciliationFieldsAndEscapesText() {
+        val sale = SaleRecord(
+            id = "blocked-sale",
+            tsMillis = 1_000L,
+            dateKey = "2026-12-02",
+            subtotal = 100L,
+            discount = 0L,
+            total = 100L,
+            tipAmount = 5L,
+            cartSnapshot = emptyMap(),
+            deviceId = "device-a",
+            receiptNumber = "=receipt",
+        )
+        val buffer = java.io.StringWriter()
+        buffer.buffered().use { writer ->
+            writeBlockedSalesCsvTo(writer, listOf(sale), setOf(sale.id), mapOf(sale.id to "SERVER_CONFLICT"))
+        }
+
+        val rows = buffer.toString().lineSequence().filter { it.isNotEmpty() }.toList()
+        assertEquals(2, rows.size)
+        assertEquals("收據,時間（UTC）,裝置,已收金額,作廢狀態,同步代碼", rows[0])
+        assertEquals(""""'=receipt",1970-01-01T00:00:01Z,"device-a",105,已作廢,"SERVER_CONFLICT"""", rows[1])
+    }
+
+    @Test
     fun formatSaleRecordDetails_legacyCart_escapesProductNameQuotes() {
         val prod = Product("p1", "明信片「特別版」", 100L)
         val pm = mapOf("p1" to prod)

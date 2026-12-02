@@ -177,7 +177,7 @@ class PosViewModel @JvmOverloads constructor(
             is PosEvent.ClearCart -> clearCart()
             is PosEvent.ShowDialog -> posUiState.update { it.copy(dialogState = event.state) }
             is PosEvent.DismissDialog -> posUiState.update { it.copy(dialogState = DialogState.None) }
-            is PosEvent.ExportCsv -> exportCsv(event.target)
+            is PosEvent.ExportCsv -> exportCsv(event.target, event.blockedOnly)
             is PosEvent.ExportBackupJson -> exportBackupJson(event.target)
             is PosEvent.ImportBackupJson -> importBackupJson(event.target)
             is PosEvent.CreateMarketEvent -> createMarketEvent(event.name, event.type, event.location)

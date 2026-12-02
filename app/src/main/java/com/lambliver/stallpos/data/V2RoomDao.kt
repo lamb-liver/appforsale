@@ -183,8 +183,8 @@ internal interface V2RoomDao {
     @Query("DELETE FROM sync_outbox")
     suspend fun deleteAllOutbox()
 
-    @Query("SELECT entity_id FROM sync_outbox WHERE status = 'BLOCKED' AND entity_type = 'SALE' ORDER BY entity_id")
-    fun observeBlockedSaleIds(): Flow<List<String>>
+    @Query("SELECT entity_id, last_error_code FROM sync_outbox WHERE status = 'BLOCKED' AND entity_type = 'SALE' ORDER BY created_at_millis, operation_id")
+    fun observeBlockedSales(): Flow<List<BlockedSaleRow>>
 
     @Query(
         "SELECT " +
@@ -222,6 +222,11 @@ internal interface V2RoomDao {
         nowMillis: Long,
     )
 }
+
+internal data class BlockedSaleRow(
+    @androidx.room.ColumnInfo(name = "entity_id") val saleId: String,
+    @androidx.room.ColumnInfo(name = "last_error_code") val errorCode: String?,
+)
 
 internal data class SyncOutboxCounts(
     @androidx.room.ColumnInfo(name = "pending_count") val pendingCount: Int,

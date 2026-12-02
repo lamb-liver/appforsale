@@ -4,6 +4,8 @@
 
 ---
 
+[最新正式版](https://github.com/lamb-liver/appforsale/releases/latest) 同時提供簽署版 APK 和對應的 `.sha256`。同一帳號要用多支手機並行結帳時，每支至少要更新到 v2.1.4。
+
 ## 組建 APK
 
 ```bash

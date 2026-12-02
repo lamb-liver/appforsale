@@ -11,11 +11,20 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-internal fun PosViewModel.exportCsv(target: DocumentTarget) {
+internal fun PosViewModel.exportCsv(target: DocumentTarget, blockedOnly: Boolean) {
     val uri = Uri.parse(target.value)
     val state = posUiState.value
     viewModelScope.launch {
         try {
+            if (blockedOnly) {
+                val sales = state.salesLog.filter { it.id in state.sync.blockedSaleIds }
+                val reversedIds = state.reversalLog.mapTo(mutableSetOf()) { it.saleId }
+                posCsvExport.writeBlockedSalesCsv(
+                    getApplication<Application>().contentResolver, uri, sales, reversedIds, state.sync.blockedSaleCodes,
+                ).getOrThrow()
+                emitToast("已匯出待處理對帳清單")
+                return@launch
+            }
             posCsvExport.writeSalesCsv(
                 getApplication<Application>().contentResolver,
                 uri,

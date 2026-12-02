@@ -15,6 +15,22 @@ import java.io.StringWriter
  */
 class PosCsvExportAdapter {
 
+    suspend fun writeBlockedSalesCsv(
+        resolver: ContentResolver,
+        uri: Uri,
+        sales: List<SaleRecord>,
+        reversedSaleIds: Set<String>,
+        errorCodes: Map<String, String?>,
+    ): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val output = resolver.openOutputStream(uri) ?: error("無法開啟輸出串流")
+            output.bufferedWriter(Charsets.UTF_8).use { writer ->
+                writer.write("\uFEFF")
+                writeBlockedSalesCsvTo(writer, sales, reversedSaleIds, errorCodes)
+            }
+        }
+    }
+
     suspend fun writeSalesCsv(
         resolver: ContentResolver,
         uri: Uri,
@@ -41,6 +57,33 @@ class PosCsvExportAdapter {
         }
     }
 }
+
+internal fun writeBlockedSalesCsvTo(
+    writer: BufferedWriter,
+    sales: List<SaleRecord>,
+    reversedSaleIds: Set<String>,
+    errorCodes: Map<String, String?>,
+) {
+    writer.write("收據,時間（UTC）,裝置,已收金額,作廢狀態,同步代碼")
+    writer.newLine()
+    for (sale in sales.sortedByDescending { it.tsMillis }) {
+        val receipt = safeCsvText(sale.receiptNumber ?: sale.id)
+        val time = java.time.Instant.ofEpochMilli(sale.tsMillis)
+        val device = safeCsvText(sale.deviceId.orEmpty())
+        val status = if (sale.id in reversedSaleIds) "已作廢" else "未作廢"
+        val code = safeCsvText(errorCodes[sale.id].orEmpty())
+        writer.write("$receipt,$time,$device,${sale.total + sale.tipAmount},$status,$code")
+        writer.newLine()
+    }
+}
+
+private fun safeCsvText(value: String): String {
+    val first = value.trimStart().firstOrNull()
+    val escaped = value.replace("\"", "\"\"")
+    val prefix = if (first in listOf('=', '+', '-', '@')) "'" else ""
+    return "\"$prefix$escaped\""
+}
+
 
 /**
  * 逐行寫入，避免 `buildString { log.forEach }` 產生單一巨型字串與多次中間分配。
